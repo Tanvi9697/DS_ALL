@@ -1,0 +1,22 @@
+PS C:\Users\TanviPattewar\OneDrive\DS_ALL> javac Assignment5/TokenRing.java
+PS C:\Users\TanviPattewar\OneDrive\DS_ALL> java Assignment5/TokenRing
+Enter Number Of Nodes: 5
+Ring:
+0 -> 1 -> 2 -> 3 -> 4 -> 0
+
+Current Token at Process: 0
+Enter Sender: 2
+Enter Receiver: 4
+Enter Data: 34
+
+Token Passing:
+0 -> 1 -> 2
+
+Process 2 ENTERS Critical Section
+Sending Data: 34
+Data forwarded By 2 To 3
+Data forwarded By 3 To 4
+Receiver 4 received data: 34
+Process 2 EXITS Critical Section
+
+Enter 1 to continue, 0 to stop:

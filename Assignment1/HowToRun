@@ -1,0 +1,26 @@
+terminal 1
+
+PS C:\Users\TanviPattewar\OneDrive\DS_ALL> javac Assignment1\*.java
+PS C:\Users\TanviPattewar\OneDrive\DS_ALL> rmiregistry
+
+terminal 2
+
+PS C:\Users\TanviPattewar\OneDrive\DS_ALL> java Assignment1.AddServer
+Server Started...
+
+
+terminal 3
+
+PS C:\Users\TanviPattewar\OneDrive\DS_ALL> java Assignment1.AddClient
+Add: 8.0
+Subtract: 5.0
+Multiply: 15.0
+Divide: 5.0
+Power: 3375.0
+Factorial: 120
+Vowels: 2
+Compare: banana
+PS C:\Users\TanviPattewar\OneDrive\DS_ALL>
+
+
+start server first

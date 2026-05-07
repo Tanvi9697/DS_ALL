@@ -1,0 +1,332 @@
+CORBA Reverse String Program Explanation
+
+This practical demonstrates:
+
+CORBA (Common Object Request Broker Architecture)
+
+using a distributed client-server application.
+
+The client sends a string to the server, and the server reverses it remotely.
+
+What is CORBA?
+
+CORBA is a middleware technology used for:
+
+communication between distributed applications
+communication between programs written in different languages
+Main Idea
+Client → sends string
+Server → reverses string
+Client ← gets reversed string
+Files in Your Program
+File	Purpose
+Reverse.idl	Interface definition
+ReverseImpl.java	Method implementation
+ReverseServer.java	Server program
+ReverseClient.java	Client program
+Architecture
+Client ↔ ORB ↔ Server
+
+ORB acts as mediator.
+
+1. IDL FILE Explanation
+module ReverseModule {
+    interface Reverse {
+        string reverse_string(in string str);
+    };
+};
+What is IDL?
+
+IDL stands for:
+
+Interface Definition Language
+
+Used to define:
+
+methods
+data types
+interfaces
+
+independent of programming language.
+
+Module
+module ReverseModule
+
+Acts like package in Java.
+
+Interface
+interface Reverse
+
+Defines remote methods.
+
+Method
+string reverse_string(in string str);
+Input:
+string str
+Output:
+reversed string
+Meaning of in
+in string str
+
+Means:
+
+Input parameter from client to server.
+Viva Explanation
+
+👉 “IDL defines remote interfaces independent of programming language.”
+
+2. ReverseImpl.java Explanation
+class ReverseImpl extends ReversePOA
+
+Implements CORBA interface.
+
+Method Implementation
+public String reverse_string(String str)
+
+Receives string from client.
+
+String Reverse Logic
+new StringBuilder(str).reverse().toString();
+Working
+
+Example:
+
+Input:
+
+hello
+
+Output:
+
+olleh
+Viva Explanation
+
+👉 “ReverseImpl provides actual implementation of remote methods.”
+
+3. ReverseServer.java Explanation
+Initialize ORB
+ORB orb = ORB.init(args, null);
+
+Starts ORB.
+
+What is ORB?
+
+ORB stands for:
+
+Object Request Broker
+
+It enables:
+
+client-server communication
+locating remote objects
+Root POA
+POA rootpoa = POAHelper.narrow(...)
+
+POA:
+
+Portable Object Adapter
+
+Responsible for:
+
+managing CORBA objects
+activating servants
+Activate POA Manager
+rootpoa.the_POAManager().activate();
+
+Starts object manager.
+
+Create Servant Object
+ReverseImpl obj = new ReverseImpl();
+
+Creates implementation object.
+
+Convert Servant to CORBA Reference
+rootpoa.servant_to_reference(obj);
+
+Creates CORBA object reference.
+
+Narrowing
+ReverseHelper.narrow(ref);
+
+Converts generic CORBA reference into specific type.
+
+Name Service
+orb.resolve_initial_references("NameService");
+
+Finds naming service.
+
+Bind Object
+ncRef.rebind(ncRef.to_name("Reverse"), href);
+
+Registers object with name:
+
+Reverse
+Start Server
+orb.run();
+
+Server waits for client requests.
+
+Viva Explanation
+
+👉 “Server creates remote object and registers it in CORBA Naming Service.”
+
+4. ReverseClient.java Explanation
+Initialize ORB
+ORB orb = ORB.init(args, null);
+
+Starts ORB at client side.
+
+Get Name Service
+orb.resolve_initial_references("NameService");
+
+Finds naming service.
+
+Resolve Object
+ncRef.resolve_str("Reverse")
+
+Searches object named:
+
+Reverse
+Narrowing
+ReverseHelper.narrow(...)
+
+Converts generic object into Reverse interface reference.
+
+Take Input
+Scanner sc = new Scanner(System.in);
+
+Reads user string.
+
+Remote Method Call
+obj.reverse_string(input);
+
+Client calls server method remotely.
+
+Display Result
+System.out.println("Reversed string: " + result);
+
+Displays reversed string.
+
+Complete Program Flow
+Client enters string
+↓
+Client sends request to ORB
+↓
+ORB locates server object
+↓
+Server reverses string
+↓
+Result returned to client
+↓
+Client displays output
+How To Run Program
+Step 1: Compile IDL
+idlj -fall Reverse.idl
+
+Generates helper/stub files.
+
+Step 2: Compile Java Files
+javac *.java ReverseModule/*.java
+Step 3: Start Naming Service
+tnameserv -ORBInitialPort 1050
+Step 4: Run Server
+java ReverseServer -ORBInitialPort 1050
+Step 5: Run Client
+java ReverseClient -ORBInitialPort 1050
+Sample Output
+Client
+Enter string: hello
+Reversed string: olleh
+Server
+Server ready...
+Important Viva Questions
+Basic Questions
+1. What is CORBA?
+
+Middleware architecture for distributed object communication.
+
+2. Full form of CORBA?
+
+Common Object Request Broker Architecture.
+
+3. What is ORB?
+
+Object Request Broker.
+
+Acts as communication mediator.
+
+4. What is IDL?
+
+Interface Definition Language.
+
+5. Why use IDL?
+
+Language-independent interface definition.
+
+6. What is POA?
+
+Portable Object Adapter.
+
+Manages CORBA objects.
+
+7. What is Naming Service?
+
+Directory service storing object references.
+
+8. What is servant object?
+
+Implementation object providing method logic.
+
+9. What is narrowing?
+
+Converting generic CORBA object into specific interface type.
+
+10. What is distributed system?
+
+Multiple systems communicating over network.
+
+Program-Specific Questions
+11. Why use StringBuilder.reverse()?
+
+Efficient string reversal.
+
+12. Why use orb.run()?
+
+Keeps server running for client requests.
+
+13. What is resolve_str("Reverse")?
+
+Searches registered object named "Reverse".
+
+14. Why register object in naming service?
+
+Clients must locate remote object.
+
+15. What does rebind() do?
+
+Associates object reference with name.
+
+Advanced Questions
+16. Advantages of CORBA
+Language independent
+Platform independent
+Distributed communication
+17. Disadvantages
+Complex architecture
+Slower than local calls
+Configuration overhead
+18. Difference between RMI and CORBA?
+RMI	CORBA
+Java only	Multi-language
+Simpler	More complex
+Java-based	Language independent
+19. What protocol does CORBA use?
+
+IIOP (Internet Inter-ORB Protocol).
+
+20. What happens if naming service is not running?
+
+Client/server cannot locate objects.
+
+Short Oral Explanation (Very Important)
+
+👉 “This program demonstrates CORBA distributed communication where the client sends a string to the server using ORB and Naming Service. The server reverses the string remotely and sends the result back to the client.”

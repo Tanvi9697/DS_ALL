@@ -1,0 +1,9 @@
+How To Run Program
+Compile
+javac -cp .;mpj.jar PracMPI.java
+Run
+mpjrun.bat -np 4 PracMPI
+
+OR
+
+mpjrun.sh -np 4 PracMPI

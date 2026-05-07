@@ -1,0 +1,12 @@
+# Step 1: (optional but safe)
+$env:MPJ_HOME="C:\mpj"
+$env:Path="$env:MPJ_HOME\bin;$env:Path"
+
+# Step 2
+cd C:\Users\hp\IdeaProjects\RMI_PROJECT\src
+
+# Step 3
+javac -cp "C:\mpj\lib\mpj.jar" Assignment2\SumMPI.java
+
+# Step 4
+mpjrun.bat -np 4 -cp . Assignment2.SumMPI

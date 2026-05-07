@@ -1,0 +1,111 @@
+STEP 1 — Install Java 8
+
+Download:
+
+Oracle JDK 8
+
+or
+
+Temurin/OpenJDK 8
+
+Recommended:
+
+https://adoptium.net/temurin/releases/?version=8
+
+Install it.
+
+STEP 2 — Set JAVA_HOME to Java 8
+
+Open:
+
+Environment Variables
+
+Set:
+
+JAVA_HOME = C:\Program Files\Java\jdk1.8.0_xxx
+
+Then edit Path and add:
+
+%JAVA_HOME%\bin
+STEP 3 — Verify
+
+Open NEW PowerShell:
+
+java -version
+
+You should see:
+
+java version "1.8.0_xxx"
+
+Then:
+
+idlj
+
+Should work now.
+
+STEP 4 — Go to Assignment Folder
+cd OneDrive\DS_ALL\Assignment3
+STEP 5 — Generate CORBA Files
+
+Run:
+
+idlj -fall Hello.idl
+
+This generates:
+
+HelloApp/
+
+folder automatically.
+
+STEP 6 — Compile
+
+In PowerShell sometimes *.java causes issue.
+
+So use:
+
+javac HelloServer.java HelloClient.java HelloApp/*.java
+
+OR in CMD instead of PowerShell.
+
+STEP 7 — Start Naming Service
+
+VERY IMPORTANT.
+
+Open Terminal 1:
+
+orbd -ORBInitialPort 1050 -ORBInitialHost localhost
+
+Leave it running.
+
+STEP 8 — Run Server
+
+Open Terminal 2:
+
+java HelloServer -ORBInitialPort 1050 -ORBInitialHost localhost
+
+Expected:
+
+Hello Server ready and waiting...
+STEP 9 — Run Client
+
+Open Terminal 3:
+
+java HelloClient -ORBInitialPort 1050 -ORBInitialHost localhost
+
+Expected output:
+
+Hello world !!
+🧠 Overall Flow
+IDL File
+   ↓
+idlj compiler
+   ↓
+Stub + Skeleton generated
+   ↓
+Compile Java files
+   ↓
+Start ORBD naming service
+   ↓
+Run Server
+   ↓
+Run Client

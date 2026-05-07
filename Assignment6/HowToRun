@@ -1,0 +1,39 @@
+Bully
+
+PS C:\Users\TanviPattewar\OneDrive\DS_ALL> javac Assignment6/Bully.java
+PS C:\Users\TanviPattewar\OneDrive\DS_ALL> java Assignment6/Bully
+Enter total number of processes: 5
+
+========= MENU =========
+1. UP a process: activate a deactivated Process
+2. DOWN a process: Simulate failure (of a Process
+3. ELECT leader: Starts Bully election from a process
+4. SHOW STATUS: Displays which processes are UP/DOWN
+5. EXIT
+
+Enter your choice: 1
+Process to UP (0-4): 3
+Process is already active.
+
+Enter your choice: 2
+Process to DOWN (0-4): 5
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5
+        at Assignment6.Bully.main(Bully.java:83)
+
+
+Token Ring
+
+PS C:\Users\TanviPattewar\OneDrive\DS_ALL> javac Assignment6/TokenRing.java
+PS C:\Users\TanviPattewar\OneDrive\DS_ALL> java Assignment6/TokenRing
+Enter total number of processes: 4
+
+ ========= MENU =========
+1. UP a process: activate a deactivated Process
+2. DOWN a process: Simulate failure of a Process
+3. ELECT leader: Starts Token Ring election
+4. SHOW STATUS: Displays which processes are UP/DOWN
+5. EXIT
+
+Enter your choice: 2
+Process to DOWN (0-3): 2
+

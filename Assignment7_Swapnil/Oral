@@ -1,0 +1,298 @@
+Web Service Practical Explanation (SOAP Web Service)
+
+This practical demonstrates:
+
+SOAP Web Service using Java
+
+The project performs operations like:
+
+Addition
+Subtraction
+Multiplication
+Division
+Simple Interest
+Greeting
+Miles to Kilometer conversion
+
+using:
+
+HTML form
+Servlet
+Web Service
+
+The servlet file is also included in your uploaded content.
+
+Architecture of Program
+HTML Form → Servlet → Web Service → Result
+Flow of Program
+User enters values
+↓
+HTML form sends request
+↓
+Servlet receives values
+↓
+Servlet calls Web Service methods
+↓
+Web Service processes request
+↓
+Result returned to Servlet
+↓
+Servlet displays output
+1. HTML FILE Explanation
+
+This file creates the frontend form.
+
+Form Tag
+<form action="WS_Servlet">
+
+Data is sent to:
+
+WS_Servlet
+Input Fields
+
+Example:
+
+<input type="text" name="add_num1"/>
+User enters number.
+name is used by servlet to retrieve value.
+Sections in Form
+Operation	Parameters
+Addition	num1, num2
+Subtraction	num1, num2
+Multiplication	num1, num2
+Division	num1, num2
+Simple Interest	principal, rate, time
+Hello	name
+Miles to KM	miles
+Submit Button
+<input type="submit" value="Submit"/>
+
+Sends form data to servlet.
+
+Viva Explanation
+
+👉 “HTML page acts as client interface where user enters data.”
+
+2. WebSer.java (Web Service)
+
+This file contains actual business logic.
+
+WebService Annotation
+@WebService(serviceName = "WebSer")
+
+Marks class as SOAP web service.
+
+WebMethod Annotation
+@WebMethod(operationName = "addition")
+
+Makes method accessible remotely.
+
+Addition Method
+return num1 + num2;
+
+Returns sum.
+
+Subtraction
+return num1 - num2;
+Multiplication
+return num1 * num2;
+Division
+return num1 / num2;
+Simple Interest
+return (principal * time * rate) / 100;
+
+Formula:
+
+SI=
+100
+P×R×T
+	​
+
+
+Hello Method
+return "Hello " + name;
+
+Returns greeting message.
+
+Miles to Kilometer
+return miles * 1.609;
+
+Formula:
+
+Kilometers=Miles×1.609
+
+Viva Explanation
+
+👉 “Web service contains remotely accessible methods using @WebMethod annotation.”
+
+3. WS_Servlet.java Explanation
+
+Servlet code is included in uploaded file.
+
+This servlet:
+
+receives form data
+calls web service methods
+displays output
+WebServiceRef
+@WebServiceRef
+private WebSer_Service service;
+
+Creates connection with web service.
+
+processRequest()
+protected void processRequest(...)
+
+Handles:
+
+GET requests
+POST requests
+Reading Input Values
+
+Example:
+
+int add_num1 = Integer.parseInt(request.getParameter("add_num1"));
+Reads value from HTML form.
+Converts string into integer.
+Calling Web Service
+addition(add_num1, add_num2)
+
+Calls remote SOAP method.
+
+Displaying Output
+out.println("<h1> ADDITION is " + addition(...) + "</h1>");
+
+Displays result in browser.
+
+Helper Methods
+
+Example:
+
+private int addition(int num1, int num2)
+
+These methods internally call web service methods.
+
+Port Object
+com.myservice.WebSer port = service.getWebSerPort();
+
+Creates communication endpoint with service.
+
+Viva Explanation
+
+👉 “Servlet acts as client of web service and invokes SOAP operations.”
+
+Complete Program Flow
+User enters values in HTML form
+↓
+Servlet receives request
+↓
+Servlet extracts parameters
+↓
+Servlet calls SOAP Web Service
+↓
+Web Service performs operation
+↓
+Result returned to servlet
+↓
+Servlet displays response
+Sample Output
+ADDITION is 10
+SUBTRACTION is 5
+MULTIPLICATION is 20
+DIVISION is 2
+SIMPLE INTEREST is 500
+HELLO is Hello Tanvi
+KILOMETER VALUE is 16.09
+Important Viva Questions
+Basic Questions
+1. What is a Web Service?
+
+Software component accessible over network.
+
+2. What is SOAP?
+
+Simple Object Access Protocol.
+
+Used for XML-based communication.
+
+3. What is WSDL?
+
+Web Service Description Language.
+
+Describes web service methods.
+
+4. What is servlet?
+
+Java program handling HTTP requests.
+
+5. Difference between GET and POST?
+GET	POST
+Data in URL	Data hidden
+Less secure	More secure
+6. Purpose of @WebService?
+
+Declares class as web service.
+
+7. Purpose of @WebMethod?
+
+Makes method remotely accessible.
+
+8. What is @WebParam?
+
+Defines parameter name in web service.
+
+9. What is SOAP message format?
+
+XML.
+
+10. What protocol does SOAP use?
+
+HTTP.
+
+Program-Specific Questions
+11. Why use parseInt()?
+Integer.parseInt()
+
+Converts string input into integer.
+
+12. Why use parseDouble()?
+
+Converts string into double.
+
+13. Why use PrintWriter out?
+
+Displays response in browser.
+
+14. What is service.getWebSerPort()?
+
+Creates connection endpoint to web service.
+
+15. What happens if invalid number entered?
+
+NumberFormatException may occur.
+
+Advanced Questions
+16. Advantages of Web Services
+Platform independent
+Reusable
+Distributed communication
+17. Difference between SOAP and REST?
+SOAP	REST
+XML-based	JSON commonly
+Heavier	Lightweight
+Strict protocol	Flexible
+18. What is interoperability?
+
+Communication between different systems/languages.
+
+19. What is client-server architecture?
+
+Client requests service from server.
+
+20. Why use servlet with web service?
+
+Servlet acts as intermediary between frontend and service layer.
+
+Short Oral Explanation (Very Important)
+
+👉 “This practical demonstrates SOAP Web Service in Java. The HTML form sends user input to servlet, servlet invokes web service methods like addition and interest calculation, and the results are displayed back in browser.”

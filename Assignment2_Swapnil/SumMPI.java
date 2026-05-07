@@ -1,0 +1,169 @@
+package Assignment2;
+
+// Develop a distributed system, to find sum of N elements in an array by distributing N/n elements to n
+// number of processors MPI or OpenMP. Demonstrate by displaying the intermediate sums calculated
+// at different processors.
+//import mpi.*;
+//
+//import java.util.Random;
+//
+//public class SumMPI
+//{
+//    public static void main(String[] args) throws Exception
+//    {
+//        MPI.Init(args);
+//
+//        int rank = MPI.COMM_WORLD.Rank();
+//        int size = MPI.COMM_WORLD.Size();
+//
+//        int[] data = new int[size];
+//        int[] recv = new int[1];
+//        Random rand = new Random();
+//        if (rank == 0)
+//        {
+//            // Root initializes array
+//            for (int i = 0; i < size; i++)
+//            {
+//                data[i] = rand.nextInt(100);
+//            }
+//            System.out.println("Root initialized array!");
+//        }
+//
+//        // Scatter data
+//        MPI.COMM_WORLD.Scatter(data, 0, 1, MPI.INT, recv, 0, 1, MPI.INT, 0);
+//        int local = recv[0];
+//        System.out.println("Process " + rank + " received: " + local);
+//        int[] result = new int[size];
+//        // Gather results
+//        MPI.COMM_WORLD.Gather(new int[]{local}, 0, 1, MPI.INT, result, 0, 1, MPI.INT, 0);
+//
+//        if (rank == 0)
+//        {
+//            int sum = 0;
+//            for (int i : result)
+//            {
+//                sum += i;
+//            }
+//            System.out.println("Final Sum = " + sum);
+//        }
+//        MPI.Finalize();
+//    }
+//}
+
+
+//public class SumMPI
+//{
+//    public static void main(String[] args) throws Exception
+//    {
+//        MPI.Init(args);
+//
+//        int rank = MPI.COMM_WORLD.Rank();
+//        int size = MPI.COMM_WORLD.Size();
+//
+//        int[] data = new int[size];
+//        int[] recv = new int[1];
+//
+//        if (rank == 0)
+//        {
+//            // Root initializes array
+//            for (int i = 0; i < size; i++)
+//            {
+//                data[i] = i + 1;
+//            }
+//            System.out.println("Root initialized array");
+//        }
+//
+//        // Scatter data
+//        MPI.COMM_WORLD.Scatter(data, 0, 1, MPI.INT, recv, 0, 1, MPI.INT, 0);
+//        int local = recv[0];
+//        System.out.println("Process " + rank + " received: " + local);
+//        int[] result = new int[size];
+//        // Gather results
+//        MPI.COMM_WORLD.Gather(new int[]{local}, 0, 1, MPI.INT, result, 0, 1, MPI.INT, 0);
+//
+//
+//        // Reciprocal
+////        double local = 1.0 / recv[0];
+////        System.out.println("Process " + rank + " reciprocal: " + local);
+////        double[] result = new double[size];
+////        MPI.COMM_WORLD.Gather(new double[]{local}, 0, 1, MPI.DOUBLE, result, 0, 1, MPI.DOUBLE, 0);
+//
+//        if (rank == 0)
+//        {
+//            int sum = 0;
+//            for (int i : result) sum += i;
+//
+//            System.out.println("Final Sum = " + sum);
+//
+//            // Multiplication
+////            int product = 1;
+////            for (int i : result) product *= i;
+////
+////            System.out.println("Final Product = " + product);
+//
+//            // Average
+////            double sum = 0;
+////            for (int i : result) sum += i;
+////
+////            double avg = sum / size;
+////
+////            System.out.println("Average = " + avg);
+//
+//            // Reciprocal
+////            System.out.println("Final Reciprocal Array:");
+////            for (double i : result) System.out.print(i + " ");
+//        }
+//
+//        MPI.Finalize();
+//    }
+//}
+
+import mpi.*;
+import java.util.Random;
+
+public class SumMPI
+{
+    public static void main(String args[])
+    {
+        MPI.Init(args);  // Initializes MPI environment
+
+        int rank = MPI.COMM_WORLD.Rank(); // rank or ID of process
+        int size = MPI.COMM_WORLD.Size(); // No. of process (taken input in command -np 4)
+
+        int data[] = new int[size]; // Source buffer so each process can get one element
+        int recv[] = new int[1];
+
+        Random rand = new Random();
+
+        if(rank == 0)  // Initializing the source (only root can do this)
+        {
+            for(int i = 0; i < size; i++)
+            {
+                data[i] = rand.nextInt(100);
+            }
+            System.out.println("Root initialized array!");
+        }
+
+        // Splits array and distributes to process
+        MPI.COMM_WORLD.Scatter(data, 0, 1, MPI.INT, recv, 0, 1, MPI.INT, 0);
+
+        int local = recv[0]; // Each process extracts it value
+        System.out.println("Process " + rank + " received " + local);  // Show intermediate distribution
+        int result[] = new int[size]; // Final result array
+
+        // Collects data from all processes
+        MPI.COMM_WORLD.Gather(new int[]{local}, 0, 1, MPI.INT, result, 0, 1, MPI.INT, 0 );
+
+        if(rank == 0)
+        {
+            // total sum of elements generated by each process
+            int sum = 0;
+            for(int i = 0; i < size; i++)
+            {
+                sum += result[i];
+            }
+            System.out.println("Final Sum = " + sum);
+        }
+        MPI.Finalize();
+    }
+}

@@ -1,0 +1,13 @@
+terminal 1
+
+cd Assignment4
+python3 server.py
+or
+python server.py
+
+terminal 2
+
+cd Assignment4
+python3 client.py
+or
+python client.py
